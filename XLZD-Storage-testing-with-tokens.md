@@ -30,7 +30,14 @@ Activate conda and install oidc-agent:
 ```
 eval "$(/home/hep/dbauer/xlzd/miniforge3/bin/conda shell.bash hook)"
 conda install conda-forge::oidc-agent
+eval $(oidc-agent)
 ```
+Now you are ready to set up a client
+```
+oidc-gen
+```
+Below are example answers to the questions. There is no need to give your client config the same name as mine ;-)
+ 
 
 ## Exploring an existing client
 ```oidc-add -l``` lists all clients that are configured on a machine.
