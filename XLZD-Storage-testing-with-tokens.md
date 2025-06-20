@@ -18,16 +18,33 @@ If you do not have xrootd tools installed natively on your machine you can get t
 ```
 source /cvmfs/grid.cern.ch/alma9-ui-current/etc/profile.d/setup-alma9-test.sh
 ```
-### XLZD on the Imperial College storage element (dCache)
-
-### XLZD on the Boulby storage element (xrootd + CEPH)
-
-
 
 Sometimes you need to re-authenticate an existing client (not quite sure yet when this happens (refresh token expires?), but it will tell you): 
 ```
 oidc-gen [client_config_name] --reauthenticate
 ```
+
+### XLZD on the Imperial College storage element (dCache)
+**Using xrootd commands**  
+list: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk ls /pnfs/hep.ph.ic.ac.uk/data/xlzd/```  
+copy in: ```xrdcp testfile2 xroot://gfe02.grid.hep.ph.ic.ac.uk//pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-170625.txt```  
+copy out: ```xrdcp  xroot://gfe02.grid.hep.ph.ic.ac.uk//pnfs/hep.ph.ic.ac.uk/data/xlzd//data/daniela/testfile-170625.txt welcome_back.txt```  
+checksum: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk query checksum /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-180625.txt```  
+move: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk mv /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-180625.txt /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-180625_mv.txt```  
+delete: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk rm /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-170625.txt```  
+
+**raw davix**
+MYTOKEN=`cat $XDG_RUNTIME_DIR/bt_u$(id -u)`  
+conda install davix  
+
+davix-put --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" bah2.txt https://xlzd-test.grid.hep.ph.ic.ac.uk:1094/dteam/davs_in.txt
+
+davix-get --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" https://xlzd-data.boulby.ac.uk:1094//data/testfile data_testfile.1.txt
+
+
+### XLZD on the Boulby storage element (xrootd + CEPH)
+
+
 
 ## Setting up a client
 You need to be registered at the XLZD IAM server at [XLZD@Boulby IAM](https://xlzd-iam.boulby.ac.uk/). User approval is a manual process, please allow 24 h for it. If you are still unregistered after 24 h, please contact Daniela B and/or Scott W on Slack.
