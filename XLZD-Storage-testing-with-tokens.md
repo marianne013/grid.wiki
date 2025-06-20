@@ -27,15 +27,18 @@ oidc-gen [client_config_name] --reauthenticate
 ### XLZD on the Imperial College storage element (dCache)
 **Using xrootd commands**  
 list: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk ls /pnfs/hep.ph.ic.ac.uk/data/xlzd/```  
-copy in: ```xrdcp testfile2 xroot://gfe02.grid.hep.ph.ic.ac.uk//pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-170625.txt```  
-copy out: ```xrdcp  xroot://gfe02.grid.hep.ph.ic.ac.uk//pnfs/hep.ph.ic.ac.uk/data/xlzd//data/daniela/testfile-170625.txt welcome_back.txt```  
-checksum: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk query checksum /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-180625.txt```  
-move: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk mv /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-180625.txt /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-180625_mv.txt```  
-delete: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk rm /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile-170625.txt```  
+copy in: ```xrdcp  testfile_ic.txt root://gfe02.grid.hep.ph.ic.ac.uk//pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic.txt```  
+copy out: ```xrdcp root://gfe02.grid.hep.ph.ic.ac.uk//pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic.txt welcome_back_ic.txt```  
+checksum: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk query checksum /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic.txt```  
+move: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk mv /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic.txt /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_moved.txt```  
+delete: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk rm /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_moved.txt```  
 
 **raw davix**
-MYTOKEN=`cat $XDG_RUNTIME_DIR/bt_u$(id -u)`  
-conda install davix  
+Do this once: Install davix in a clean setup, it.e. after running ```eval "$(/home/hep/dbauer/xlzd/miniforge3/bin/conda shell.bash hook)"```
+but before running anything else: ```conda install davix```
+
+Store your token in a environment variable: ```MYTOKEN=`cat $XDG_RUNTIME_DIR/bt_u$(id -u)`  ```
+
 
 davix-put --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" bah2.txt https://xlzd-test.grid.hep.ph.ic.ac.uk:1094/dteam/davs_in.txt
 
