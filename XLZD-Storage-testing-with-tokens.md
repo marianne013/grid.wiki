@@ -3,11 +3,13 @@ You need to have registered a client with the XLZD IAM server at [XLZD@Boulby IA
 
 To start the session, start the agent
 ```
+cd /home/hep/dbauer/xlzd/
+eval "$(/home/hep/dbauer/xlzd/miniforge3/bin/conda shell.bash hook)"
 eval $(oidc-agent)
 oidc-add -l (just in case you've forgotten what you called your client, or have more than one)
 oidc-add [client_config_name] 
 ```
-
+Now you can get a token. This token is valid for 1 hour. And no, we haven't quite worked out yet why that is (it's the default on the server) and how you are meant to handle longer session. This is still very much "doing while learning".
 
 Re-authenticating an existing client (not quite sure yet when this happens (refresh token expires?), but it will tell you): 
 ```
@@ -60,5 +62,19 @@ oidc-agent -k
 ```oidc-gen -d [client_config_name]``` will delete the configuration from your machine, but not necessarily from the server. To delete a client from the server requires admin privileges.
 
 The client configs are stored either in ~/.config/oidc-agent or ~/.oidc-agent
+
+## Places tokens can go
+[https://osg-htc.org/docs/security/tokens/using-tokens/#using-tokens](https://osg-htc.org/docs/security/tokens/using-tokens/#using-tokens) says xrootd is looking in the following places for a token:
+1.  Environment Variables:  
+$BEARER_TOKEN:  
+ If the token content is directly set in this environment variable, XRootD will use it.  
+$BEARER_TOKEN_FILE:  
+ If the token is stored in a file, the path to that file can be specified in this environment variable.   
+2. Specific File Paths:  
+$XDG_RUNTIME_DIR/bt_u$UID:  
+ XRootD will check for a token file in this location, where $UID represents the user's ID.  
+/tmp/bt_u$UID:  
+ As a fallback, XRootD will also look for a token file in the /tmp directory, using a similar naming convention.   
+
 
 
