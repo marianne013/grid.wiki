@@ -9,9 +9,22 @@ eval $(oidc-agent)
 oidc-add -l (just in case you've forgotten what you called your client, or have more than one)
 oidc-add [client_config_name] 
 ```
-Now you can get a token. This token is valid for 1 hour. And no, we haven't quite worked out yet why that is (it's the default on the server) and how you are meant to handle longer session. This is still very much "doing while learning".
+Now you can get a token. This token is valid for 1 hour. And no, we haven't quite worked out yet why that is (it's the default on the server) and how you are meant to handle longer sessions. This is still very much "doing while learning".
+```
+oidc-token xlzd-storage-test  > $XDG_RUNTIME_DIR/bt_u$(id -u)
+chmod 600 $XDG_RUNTIME_DIR/bt_u97790 (otherwise the xrootd tools get a bit upset)
+```
+If you do not have xrootd tools installed natively on your machine you can get them from cvmfs:
+```
+source /cvmfs/grid.cern.ch/alma9-ui-current/etc/profile.d/setup-alma9-test.sh
+```
+### XLZD on the Imperial College storage element (dCache)
 
-Re-authenticating an existing client (not quite sure yet when this happens (refresh token expires?), but it will tell you): 
+### XLZD on the Boulby storage element (xrootd + CEPH)
+
+
+
+Sometimes you need to re-authenticate an existing client (not quite sure yet when this happens (refresh token expires?), but it will tell you): 
 ```
 oidc-gen [client_config_name] --reauthenticate
 ```
@@ -76,5 +89,12 @@ $XDG_RUNTIME_DIR/bt_u$UID:
 /tmp/bt_u$UID:  
  As a fallback, XRootD will also look for a token file in the /tmp directory, using a similar naming convention.   
 
-
+## Decoding a token
+Look for the dots:
+* A token file will have two dots in the string. 
+* You need the middle bit between the two dots (without said dots).
+* Adding == at the end of the string tells the decoder it’s finished, so it won’t print a dubious error at the end of the converted string.
+```
+base64 --decode <<< (string you found between the two dots)
+```
 
