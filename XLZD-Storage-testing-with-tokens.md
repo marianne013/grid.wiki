@@ -1,5 +1,5 @@
 ## Storage testing with tokens
-You need to have registered a client with the XLZD IAM server at [XLZD@Boulby IAM](https://xlzd-iam.boulby.ac.uk/). For details, please see the section below.
+You need to have registered a client with the XLZD IAM server at [XLZD@Boulby IAM](https://xlzd-iam.boulby.ac.uk/). For details, please see the section below. 
 
 To start the session, start the agent
 ```
@@ -15,6 +15,7 @@ oidc-gen [client_config_name] --reauthenticate
 ```
 
 ## Setting up a client
+You need to be registered at the XLZD IAM server at [XLZD@Boulby IAM](https://xlzd-iam.boulby.ac.uk/). User approval is a manual process, please allow 24 h for it. If you are still unregistered after 24 h, please contact Daniela B and/or Scott W on Slack.
 ```
 mkdir xlzd
 cd xlzd
@@ -32,12 +33,24 @@ eval "$(/home/hep/dbauer/xlzd/miniforge3/bin/conda shell.bash hook)"
 conda install conda-forge::oidc-agent
 eval $(oidc-agent)
 ```
-Now you are ready to set up a client
+Now you are ready to set up a client. Use oidc-gen and answer the questions as they come up. 
 ```
 oidc-gen
 ```
 Below are example answers to the questions. There is no need to give your client config the same name as mine ;-)
- 
+```
+xlzd-storage-test
+https://xlzd-iam.boulby.ac.uk/ (note the trailing slash)
+max (At the moment we just get all scopes. Once we have worked out which scopes we actually need, we will stick to those.)
+```
+* go to webpage indicated and type in code
+* make up a password and note it
+
+Congratulations, you have now an oidc-agent and a matching client that is registered on the XMZD IAM server.
+If you are done for the day, you can shut down the oidc-agent:
+```
+oidc-agent -k
+```
 
 ## Exploring an existing client
 ```oidc-add -l``` lists all clients that are configured on a machine.
