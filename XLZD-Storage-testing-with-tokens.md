@@ -24,6 +24,8 @@ Sometimes you need to re-authenticate an existing client (not quite sure yet whe
 oidc-gen [client_config_name] --reauthenticate
 ```
 
+And don't forget to shutdown your agent when you are done, otherwise they accumulate: ```oidc-agent -k```
+
 ### XLZD on the Imperial College storage element (dCache)
 **Using xrootd commands**  
 list: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk ls /pnfs/hep.ph.ic.ac.uk/data/xlzd/```  
@@ -33,16 +35,37 @@ checksum: ```xrdfs  gfe02.grid.hep.ph.ic.ac.uk query checksum /pnfs/hep.ph.ic.ac
 move: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk mv /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic.txt /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_moved.txt```  
 delete: ```xrdfs gfe02.grid.hep.ph.ic.ac.uk rm /pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_moved.txt```  
 
-**raw davix**
+**raw davix**  
+(Note, this is more of a debug option, rather than to be used in earnest.)   
 Do this once: Install davix in a clean setup, it.e. after running ```eval "$(/home/hep/dbauer/xlzd/miniforge3/bin/conda shell.bash hook)"```
-but before running anything else: ```conda install davix```
+but before running anything else: ```conda install davix```  
 
 Store your token in a environment variable: ```MYTOKEN=`cat $XDG_RUNTIME_DIR/bt_u$(id -u)`  ```
 
+```
+davix-put --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" testfile_ic.txt https://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_davs.txt
 
-davix-put --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" bah2.txt https://xlzd-test.grid.hep.ph.ic.ac.uk:1094/dteam/davs_in.txt
+davix-get --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" https://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_davs.txt testfile_ic_davs_back.txt 
+```
 
-davix-get --capath /cvmfs/grid.cern.ch/etc/grid-security/certificates/ -H "Authorization: Bearer ${MYTOKEN}" https://xlzd-data.boulby.ac.uk:1094//data/testfile data_testfile.1.txt
+**gfal**  
+gfal + webdav want your token to be in the BEARER_TOKEN enviroment variable: 
+```
+export BEARER_TOKEN=`cat $XDG_RUNTIME_DIR/bt_u$(id -u)`
+```
+
+```
+gfal-ls root://gfe02.grid.hep.ph.ic.ac.uk:1094/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/
+gfal-ls davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/
+gfal-copy testfile_ic.txt root://gfe02.grid.hep.ph.ic.ac.uk:1094/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_root.txt
+gfal-copy testfile_ic.txt davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_davs.txt
+gfal-copy root://gfe02.grid.hep.ph.ic.ac.uk:1094/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_root.txt testfile_ic_gfal_root.txt
+gfal-copy davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_davs.txt testfile_ic_gfal_davs.txt
+gfal-rename root://gfe02.grid.hep.ph.ic.ac.uk:1094/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_root.txt root://gfe02.grid.hep.ph.ic.ac.uk:1094/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_root_new.txt
+gfal-rename davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_davs.txt davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_davs_new.txt 
+gfal-rm root://gfe02.grid.hep.ph.ic.ac.uk:1094/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_root_new.txt
+gfal-rm davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/data/daniela/testfile_ic_gfal_davs_new.txt
+```
 
 
 ### XLZD on the Boulby storage element (xrootd + CEPH)
