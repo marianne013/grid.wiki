@@ -68,9 +68,16 @@ gfal-rm davs://gfe02.grid.hep.ph.ic.ac.uk:2880/pnfs/hep.ph.ic.ac.uk/data/xlzd/da
 ```
 
 
-### XLZD on the Boulby storage element (xrootd + CEPH)
+### XLZD on the Boulby storage element (xrootd + CEPH)  
+**Using xrootd commands**  
+Note that this server has both xroot & webdav on the default port (1094), so the commands do not contain the port number.  
+```
+xrdfs xlzd-data.boulby.ac.uk  ls /data
+xrdcp testfile xroot://xlzd-data.boulby.ac.uk/data/daniela/testfile-170625.txt
+xrdfs xlzd-data.boulby.ac.uk  rm /data/daniela/testfile-170625.txt
 
-
+```
+etc (it's Friday afternoon and I want to leave ...)
 
 ## Setting up a client
 You need to be registered at the XLZD IAM server at [XLZD@Boulby IAM](https://xlzd-iam.boulby.ac.uk/). User approval is a manual process, please allow 24 h for it. If you are still unregistered after 24 h, please contact Daniela B and/or Scott W on Slack.
