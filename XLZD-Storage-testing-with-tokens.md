@@ -9,6 +9,8 @@ eval $(oidc-agent)
 oidc-add -l (just in case you've forgotten what you called your client, or have more than one)
 oidc-add [client_config_name] 
 ```
+(To see which scopes you are requesting do ```oidc-add -p [client config name]```)
+
 Now you can get a token. This token is valid for 1 hour. And no, we haven't quite worked out yet why that is (it's the default on the server) and how you are meant to handle longer sessions. This is still very much "doing while learning".
 ```
 oidc-token xlzd-storage-test  > $XDG_RUNTIME_DIR/bt_u$(id -u)
